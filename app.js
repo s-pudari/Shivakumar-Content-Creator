@@ -27,3 +27,37 @@
   $$('.copy-email').forEach(button=>button.addEventListener('click',async()=>{let email=button.dataset.email;try{await navigator.clipboard.writeText(email);notify('Email copied to clipboard.')}catch{const t=document.createElement('textarea');t.value=email;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();notify(ok?'Email copied to clipboard.':email)}}));
   $('#year').textContent=new Date().getFullYear();
 })();
+
+// Leave the native player available when JavaScript is disabled.
+(() => {
+  const videos = Array.from(document.querySelectorAll('.reel video'));
+  for (const video of videos) {
+    const start = video.parentElement.querySelector('.reel-start');
+    const showPlayer = () => {
+      start.hidden = true;
+      video.controls = true;
+    };
+    video.controls = false;
+    start.hidden = false;
+    start.addEventListener('click', () => {
+      showPlayer();
+      if (start.matches(':focus-visible')) video.focus({preventScroll: true});
+      video.play().catch(showPlayer);
+    });
+    video.addEventListener('play', () => {
+      showPlayer();
+      videos.forEach(other => { if (other !== video) other.pause(); });
+    });
+    video.addEventListener('ended', () => {
+      video.controls = false;
+      start.hidden = false;
+    });
+    video.addEventListener('error', () => {
+      showPlayer();
+      const message = document.createElement('p');
+      message.className = 'reel-error';
+      message.textContent = 'This video could not load. Please refresh to try again.';
+      video.parentElement.append(message);
+    }, {once: true});
+  }
+})();
