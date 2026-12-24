@@ -61,3 +61,45 @@
     }, {once: true});
   }
 })();
+
+// Count fixed event names in Netlify Observability. No form values or visitor IDs.
+(() => {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || location.protocol !== 'https:') return;
+  function count(name) {
+    fetch('/events/'+name, {credentials:'omit', referrerPolicy:'no-referrer', keepalive:true, cache:'no-store'}).catch(()=>{});
+  }
+  count('page-view');
+  document.querySelectorAll('.reel video').forEach(video => {
+    video.addEventListener('playing', () => {
+      const brand=video.getAttribute('src').split('/').pop().split('.')[0];
+      if (['snapchat','hackwave','propeers'].includes(brand)) count('play-'+brand);
+    }, {once:true});
+  });
+  document.addEventListener('click', e => {
+    const link=e.target.closest('a');
+    if (!link) return;
+    if (link.hasAttribute('download')) count(link.pathname.endsWith('Media-Kit.pdf')?'media-kit':'resume');
+    else if (link.protocol==='mailto:') count('email');
+    else if (link.closest('.project-actions')) count(link.hostname==='github.com'?'project-source':'project-demo');
+  });
+})();
+
+const enquiry=document.forms.namedItem('brand-enquiry');
+if (enquiry) {
+  enquiry.addEventListener('submit', async event => {
+    event.preventDefault();
+    const send=enquiry.querySelector('button');
+    if (send.disabled) return;
+    const status=enquiry.querySelector('[role=status]');
+    send.disabled=true;
+    status.textContent='Sending your brief…';
+    try {
+      const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(enquiry)).toString()});
+      if (!response.ok) throw Error('Submission failed');
+      enquiry.reset();
+      status.textContent='Thanks! Your brief has been received.';
+    } catch {
+      status.textContent='I couldn’t receive the form. Please email your brief to shivakumar.collab@gmail.com.';
+    } finally { send.disabled=false; }
+  });
+}

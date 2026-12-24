@@ -65,3 +65,50 @@
   .more-partners{margin-top:42px}
   #brands .partners{text-align:center}
 }
+
+/* Portfolio details */
+h1,h2,h3{text-wrap:balance}
+.lead,.hero-desc,.project-info p,.campaign-copy{text-wrap:pretty}
+.campaign-copy{margin:12px 0 0;font:500 14px/1.6 var(--font)}
+.reel-screen{background:#102a21}
+.reel-title a,.kit-link,.code-log a{transition:color .2s ease}
+.reel-title a:hover,.kit-link:hover,.code-log a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .reveal{transform:translateY(14px);transition-duration:.45s}
+ .motion-ready .reveal.visible{transform:none}
+}
+@media(max-width:760px){.footer>.wrap{flex-wrap:wrap;gap:12px 16px}.footer>.wrap>span{flex-basis:100%}}
+.kit-link{display:flex;align-items:center;gap:10px;color:var(--green);font-size:15px;font-weight:750;margin-top:12px;width:fit-content}
+.kit-link small{font-weight:500;color:var(--muted)}
+.reel-heading .kit-link{margin-inline:auto}
+#services{background:var(--dark);color:white}
+#services h2,#services h3{color:white}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-bottom:32px}
+.offers article{padding-top:22px;border-top:1px solid #ffffff4d}
+.offers p{color:#d8e9de;margin-top:12px;font-size:15px}
+#services .button{background:var(--mint);color:var(--dark)}
+.workbooks{margin-top:28px;border-top:1px solid #b0cdb9;padding:36px 0 0;display:grid;grid-template-columns:1.25fr 1fr;gap:8%}
+.workbooks h3{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+.workbooks strong{color:var(--green)}
+.workbooks p+strong{display:block;margin-top:12px}
+.enquiry{grid-template-columns:minmax(0,1fr) minmax(340px,1fr);gap:6%}
+.enquiry form{display:grid;gap:14px}
+.enquiry label:not([hidden]){display:grid;gap:6px;font-weight:700;font-size:14px}
+.enquiry input,.enquiry textarea{display:block;width:100%;padding:10px 12px;font:500 16px/1.45 var(--font);border:1px solid #bacdc1;border-radius:10px;background:#fcfefc;color:var(--ink)}
+.enquiry textarea{resize:vertical;min-height:90px}
+.enquiry :is(input,textarea):focus{outline:2px solid var(--green);outline-offset:2px}
+.enquiry small{color:var(--muted);text-align:center}
+.enquiry [role=status]:empty{display:none}
+.enquiry [role=status]{font-size:15px;color:var(--dark)}
+.enquiry button:disabled{cursor:wait;opacity:.7}
+.enquiry .email-address{display:block}
+.profile-links{margin-top:28px}
+.profile-links h3{font-size:17px}
+.profile-links .social-links{flex-direction:row;gap:10px 16px;margin:12px 0 18px}
+@media(max-width:840px){
+ .enquiry,.offers,.workbooks{grid-template-columns:1fr;gap:26px}
+ .offers article{padding-top:16px}
+ .offers p{margin-top:8px}
+ .profile-links{margin-top:20px}
+}
+@media(max-width:490px){.enquiry{padding:22px 14px}.enquiry .contact-card{padding:16px 12px}.enquiry .email-address{font-size:14px}.creator .hero-text .social-links{gap:8px 14px}}
