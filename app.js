@@ -99,7 +99,7 @@ if (enquiry) {
       enquiry.reset();
       status.textContent='Thanks! Your brief has been received.';
     } catch {
-      status.textContent='I couldn’t receive the form. Please email your brief to shivakumar.collab@gmail.com.';
+      status.textContent='I couldn’t receive the form. Please email your brief to shivakumar.brandcollabs@gmail.com.';
     } finally { send.disabled=false; }
   });
 }
